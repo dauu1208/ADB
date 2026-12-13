@@ -1,0 +1,2 @@
+import {Commission} from '../../types/common';import {staff} from './staff';import {period} from '../../utils/format';
+export const commissions:Commission[]=Array.from({length:20},(_,i)=>{const s=staff[i%4],a=s.assignments[i===0?0:s.assignments.length-1];return {id:`CM${i+1}`,staffId:s.id,branchId:a.branchId,assignmentId:a.id,kind:i%2===0?'PT_TEACHING':'SALES',period:period(),amount:150000+i*25000,ref:`MOCK-${i+1}`,status:'RECORDED'}});

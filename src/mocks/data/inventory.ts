@@ -1,0 +1,5 @@
+import {Product,Stock,StockDoc,Ledger} from '../../types/common';import {branches} from './branches';import {today} from '../../utils/format';
+export const products:Product[]=['Whey Protein 1kg','Bình shaker 700ml','Khăn tập','Thảm Yoga','Dây kháng lực','Găng tay gym','Vitamin tổng hợp','Nước điện giải','Túi thể thao','Bình nước 1L','Bột creatine','Dây nhảy','Con lăn foam','Thanh protein','Băng cổ tay','Áo tập','Tất thể thao','Dầu massage','Tạ tay 2kg','Băng gối'].map((name,i)=>({id:`P${String(i+1).padStart(3,'0')}`,name,sku:`SKU-${100+i}`,price:90000+i*35000,category:i%3===0?'Nutrition':'Accessories'}));
+export const stock:Stock[]=branches.flatMap((b,j)=>products.map((p,i)=>({productId:p.id,branchId:b.id,onHand:i===0?5:20+(i*7+j*3)%65,reserved:0})));
+export const stockDocs:StockDoc[]=[{id:'ST001',type:'TRANSFER',productId:'P002',qty:5,source:'B01',dest:'B02',reason:'Bổ sung chi nhánh',status:'REQUESTED',requester:'BM-B02',approver:'',date:today()}];
+export const ledger:Ledger[]=[{id:'LG001',docId:'OPENING',productId:'P001',branchId:'B01',delta:5,date:today(),reason:'Tồn đầu kỳ (demo)'}];

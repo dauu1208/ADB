@@ -1,0 +1,3 @@
+import {DB} from '../../types/common';import {branches} from './branches';import {members,memberships} from './members';import {staff} from './staff';import {checkins} from './checkins';import {slots,coachSchedules,ptOutcomes} from './appointments';import {invoices,payments,refunds,pointTx} from './invoices';import {products,stock,stockDocs,ledger} from './inventory';import {commissions} from './commissions';import {loyaltyDetails} from './loyalty';
+import {trials} from './trials';import {manualReviews} from './manualReviews';
+export const seed=():DB=>JSON.parse(JSON.stringify({branches,members,memberships,staff,checkins,slots,invoices,payments,refunds,pointTx,loyaltyDetails,products,stock,stockDocs,ledger,commissions,trials,coachSchedules,ptOutcomes,manualReviews}));
