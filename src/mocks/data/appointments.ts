@@ -1,0 +1,8 @@
+import {Slot} from '../../types/common';import {today,shiftDate} from '../../utils/format';
+const seen=new Set<string>();
+export const slots:Slot[]=Array.from({length:4*21*8},(_,i)=>{const trainer=Math.floor(i/168),day=Math.floor(i/8)%21,hour=7+i%8,date=shiftDate(today(),day),time=`${String(hour).padStart(2,'0')}:00`;const memberId=i===2?'M0001':'M0013',key=memberId+'|'+date+'|'+time;const booked=i%11===2&&hour!==7&&!seen.has(key);if(booked)seen.add(key);const held=i===6;return {id:`PT${i+1}`,trainerId:`S00${trainer+1}`,branchId:'B01',date,time,status:booked?'BOOKED':held?'HELD':'AVAILABLE',memberId:booked?memberId:held?'M0013':undefined,source:booked||held?'Membership':undefined,expires:held?Date.now()+300000:undefined,history:booked||held?[{actor:'Receptionist demo',at:new Date().toISOString(),from:'AVAILABLE',to:booked?'BOOKED':'HELD',reason:'Fixture demo',memberId:booked?memberId:'M0013'}]:[]}});
+
+import type {CoachSchedule,PTOutcome} from '../../types/appointment';
+export const coachSchedules:CoachSchedule[]=Array.from({length:4*21},(_,i)=>({id:'CS'+i,trainerId:'S00'+(Math.floor(i/21)+1),branchId:'B01',date:shiftDate(today(),i%21),startTime:'07:00',endTime:'15:00',status:'ACTIVE'}));
+// Historical outcomes (distinct from upcoming slot availability).
+export const ptOutcomes:PTOutcome[]=Array.from({length:24},(_,i)=>({id:'AP-HIST-'+i,slotId:'PT-HIST-'+i,memberId:i%2?'M0001':'M0013',trainerId:'S00'+(i%4+1),branchId:'B01',date:shiftDate(today(),-1-Math.floor(i/4)),status:i%6===0?'NO_SHOW':i%6===1?'CANCELLED':'COMPLETED',...(i%6>1?{rating:4+i%2}:{reason:i%6===0?'Không đến (demo)':'Hủy đúng hạn (demo)'})}));

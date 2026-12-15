@@ -1,0 +1,1 @@
+import {query} from './apiClient';import type {PageParams} from '../types/common';export const branchService={list:(p:PageParams)=>query(d=>d.branches.filter(b=>!p.view.q||b.name.toLowerCase().includes(p.view.q.toLowerCase())))};

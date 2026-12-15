@@ -1,0 +1,3 @@
+import {query} from './apiClient';import {mockOnly} from '../app/dataSource';import {demoStaff} from '../app/navigation';import type {Role} from '../types/common';
+export const sessionService={get:(role:Role,branch:string)=>query(d=>{const actor=['Branch Manager','Cashier Manager','Cashier','Receptionist'].includes(role)?d.staff.find(x=>x.position===role&&x.branchId===branch)?.id||demoStaff[role]:demoStaff[role];const user=role==='Member'?d.members.find(x=>x.id===actor):d.staff.find(x=>x.id===actor);return {branches:d.branches,actor,displayName:user?.name||mockOnly('Tài khoản demo',actor),assignedBranch:user?.branchId||branch}})};
+export type SessionData=Awaited<ReturnType<typeof sessionService.get>>;

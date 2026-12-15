@@ -1,0 +1,16 @@
+{
+  "name": "fitlife-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FitLife Hub demo API: Express + SQL Server (mssql)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node index.js --check"
+  },
+  "dependencies": {
+    "dotenv": "16.4.5",
+    "express": "4.21.2",
+    "mssql": "11.0.1"
+  }
+}

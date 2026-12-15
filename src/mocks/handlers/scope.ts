@@ -1,0 +1,10 @@
+import type {DB,Scope} from '../../types/common';
+export const company=(s:Scope)=>s.role==='Executive'||s.role==='HR';
+export const inBranch=(s:Scope,id:string)=>company(s)||s.branch===id;
+export const scopedMembers=(d:DB,s:Scope)=>d.members.filter(m=>s.role==='Member'?m.id===s.actor:s.role==='Trainer'?d.slots.some(x=>x.trainerId===s.actor&&x.memberId===m.id):s.role==='Cashier'||s.role==='Cashier Manager'||inBranch(s,m.branchId));
+export const scopedInvoices=(d:DB,s:Scope)=>d.invoices.filter(i=>s.role==='Member'?i.memberId===s.actor:['Cashier','Cashier Manager','Receptionist'].includes(s.role)||inBranch(s,i.branchId));
+export const scopedStaff=(d:DB,s:Scope)=>d.staff.filter(x=>inBranch(s,x.branchId));
+export const localDate=(s:string)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s));
+export const lastCheckin=(d:DB,id:string)=>d.checkins.filter(c=>c.memberId===id&&c.result==='ALLOWED').sort((a,b)=>Date.parse(b.inAt)-Date.parse(a.inAt))[0];
+export const lastRow=(d:DB,m:DB['members'][number])=>{const c=lastCheckin(d,m.id);return {...m,lastBranchId:c?.branchId||null,lastCheckinAt:c?.inAt||null}};
+export const names=(d:DB)=>({branches:d.branches,members:d.members.map(({id,name})=>({id,name})),staff:d.staff.map(({id,name})=>({id,name})),products:d.products.map(({id,name})=>({id,name}))});

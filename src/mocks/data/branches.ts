@@ -1,0 +1,2 @@
+import {Branch} from '../../types/common';
+export const branches:Branch[]=['Quận 1','Quận 3','Quận 4','Quận 7','Bình Thạnh','Phú Nhuận','Tân Bình','Tân Phú','Gò Vấp','Thủ Đức','Bình Tân','Quận 10'].map((name,i)=>({id:`B${String(i+1).padStart(2,'0')}`,name:`FitLife ${name}`,capacity:150+i*10,services:['Gym','Yoga','GroupX','PT','Spa','Sauna','Retail'],status:'ACTIVE',openingTime:'05:00',closingTime:'22:00'}));

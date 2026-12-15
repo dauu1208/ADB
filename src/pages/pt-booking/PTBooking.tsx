@@ -1,0 +1,4 @@
+import {Resource} from '../../hooks/Resource';import {params,requestKey} from '../../app/context';
+import React from 'react';import {UI,branchName,memberName,staffName,memberOptions,scoped} from '../../app/context';import {Panel,Button,Select,Input,Badge,Tabs,Info,Modal,Empty} from '../../components/common/ui';import {Icon} from '../../components/common/Icon';import {DataTable} from '../../components/data/DataTable';import {appointmentService} from '../../services/appointmentService';import {today,dateTime,shiftDate} from '../../utils/format';
+import {PTBookingView} from '../../features/appointments/PTBookingView';
+export function PTBooking({u}:{u:UI}){return <Resource requestKey={requestKey(u,[u.view.date,u.view.trainer,u.view.member,u.view.selected])} load={()=>appointmentService.list(params(u))}>{data=><PTBookingView u={u} d={data}/>}</Resource>}
